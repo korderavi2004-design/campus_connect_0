@@ -1,0 +1,297 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chat &amp; Safety — Campus Connect</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="ce2cd42f318e3391===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#1B5E3C',
+        'on-success': '#FFFFFF',
+        'success-container': '#E3F2E8',
+        'on-success-container': '#0F3D25',
+        'warning': '#8F5300',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFF0D6',
+        'on-warning-container': '#543000',
+        'light-primary': '#004528',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1B5E3C',
+        'light-on-primary-container': '#93D5AA',
+        'light-secondary': '#9B4500',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFDBCA',
+        'light-on-secondary-container': '#532200',
+        'light-tertiary': '#65282E',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#813E44',
+        'light-on-tertiary-container': '#FFB2B6',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8FAF5',
+        'light-on-background': '#191C19',
+        'light-surface': '#F8FAF5',
+        'light-surface-dim': '#D8DBD6',
+        'light-surface-bright': '#F8FAF5',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F4EF',
+        'light-surface-container': '#ECEFE9',
+        'light-surface-container-high': '#E6E9E4',
+        'light-surface-container-highest': '#E1E3DE',
+        'light-on-surface': '#191C19',
+        'light-surface-variant': '#DBE5DB',
+        'light-on-surface-variant': '#404942',
+        'light-outline': '#707971',
+        'light-outline-variant': '#BFC9C0',
+        'light-inverse-surface': '#2E312E',
+        'light-inverse-on-surface': '#EFF2EC',
+        'light-inverse-primary': '#92D5AA',
+        'dark-primary': '#92D5AA',
+        'dark-on-primary': '#00391F',
+        'dark-primary-container': '#1B5E3C',
+        'dark-on-primary-container': '#93D5AA',
+        'dark-secondary': '#FFB68E',
+        'dark-on-secondary': '#532200',
+        'dark-secondary-container': '#AB4C00',
+        'dark-on-secondary-container': '#FFE2D5',
+        'dark-tertiary': '#FFB2B7',
+        'dark-on-tertiary': '#561D24',
+        'dark-tertiary-container': '#813E44',
+        'dark-on-tertiary-container': '#FFB2B6',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111411',
+        'dark-on-background': '#E1E3DE',
+        'dark-surface': '#111411',
+        'dark-surface-dim': '#111411',
+        'dark-surface-bright': '#363A37',
+        'dark-surface-container-lowest': '#0B0F0C',
+        'dark-surface-container-low': '#191C19',
+        'dark-surface-container': '#1D201D',
+        'dark-surface-container-high': '#272B28',
+        'dark-surface-container-highest': '#323632',
+        'dark-on-surface': '#E1E3DE',
+        'dark-surface-variant': '#404942',
+        'dark-on-surface-variant': '#BFC9C0',
+        'dark-outline': '#8A938B',
+        'dark-outline-variant': '#404942',
+        'dark-inverse-surface': '#E1E3DE',
+        'dark-inverse-on-surface': '#2E312E',
+        'dark-inverse-primary': '#296A47',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"Public Sans"', 'sans-serif'],
+        'body': ['"Public Sans"', 'sans-serif'],
+        'label': ['"Public Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-lg': ['24px', { lineHeight: '28px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&amp;family=JetBrains+Mono:wght@600;700&amp;family=Public+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+    <!-- Top App Shell -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-page-margin h-16 flex items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-xl">
+          <a href="#" class="flex items-center gap-gutter-sm text-light-primary rounded-sm">
+            <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">school</span>
+            <span class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Campus Connect</span>
+          </a>
+
+          <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-gutter-sm">
+            <a href="#" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg whitespace-nowrap">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">group</span>
+              <span data-design-text-token="label-lg">Roommates</span>
+            </a>
+            <a href="#" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg whitespace-nowrap">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">apartment</span>
+              <span data-design-text-token="label-lg">Housing</span>
+            </a>
+            <a href="#" aria-current="page" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container-low text-light-primary font-label text-label-lg whitespace-nowrap">
+              <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">chat_bubble</span>
+              <span data-design-text-token="label-lg">Messages</span>
+              <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm tabular-nums">
+                <span data-design-text-token="label-sm">2</span>
+              </span>
+            </a>
+            <a href="#" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg whitespace-nowrap">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">verified_user</span>
+              <span data-design-text-token="label-lg">Verification</span>
+            </a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-gutter-md shrink-0">
+          <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md whitespace-nowrap">
+            <span class="material-symbols-outlined text-label-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">fact_check</span>
+            <span data-design-text-token="label-md">L2 Approved</span>
+          </span>
+          <div class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center font-label text-label-lg shrink-0" aria-label="Signed in as Aarav Mehta">
+            <span data-design-text-token="label-lg">AM</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main 1-to-1 Chat Workspace -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-page-margin py-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-stretch">
+      <!-- Conversations List -->
+      <aside class="lg:col-span-4 bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md" aria-label="Direct conversations">
+        <div class="flex items-center justify-between pb-gutter-sm border-b border-light-outline-variant">
+          <h1 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Direct messages</h1>
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">1-to-1 only</span>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <button type="button" class="w-full text-left p-gutter-md rounded-md bg-light-surface-container-low border border-light-primary flex items-center gap-gutter-md">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCw3QJTpzhaqNKCAg7FCvvgGr9wABRdYT7iufjv9G99K6hMmBKM-ttcVX9ZLCfwPySaBE6EhURppsruhy_sOI5BjY00RglcY-BdXrQuT2fJ-g_XAM_T8C6RJrVCKEHEu9Bks0lE5Y931ZOeCugdbT7Ukt4b1N2Ps5PCmEBp01SNbMZxOtHKhvet0akcUi_tsxph_9v67Mh9r1oKdlzszhtUl3KDbJb-SIVppOsn8rGKL7lNFAy8" alt="Portrait of Ananya Kulkarni" class="w-11 h-11 rounded-full object-cover shrink-0" data-stitch-original-src="c5328bfe1d328e17===../../images/avatar_ananya.jpg">
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span class="font-title text-title-md text-light-on-surface truncate" data-design-text-token="title-md">Ananya Kulkarni</span>
+                <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">10:42 AM</span>
+              </div>
+              <p class="font-body text-body-sm text-light-on-surface-variant truncate" data-design-text-token="body-sm">Did you check the Paud Road 2BHK?</p>
+            </div>
+          </button>
+
+          <button type="button" class="w-full text-left p-gutter-md rounded-md hover:bg-light-surface-container-low flex items-center gap-gutter-md">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCs7RgoZjo2AXC9N4K3Qvi_PXSH73EE8Xh4ZWPXRWdMwg1TyTp2nQqYrIdh3_KxFuaDxWKTBIXf-4vo8omxUIay-CYCYEnINsfas-G6l9PiDRwIRnSoJlPTq_aVoMs7t8tROSjHYXRayoUG6tqXpTU64MeKnfQyi6RRNOoep2MT0V7CNzDFOdvjMOR9gRrN4hId2Q24JPX5qu2V_kRpWE6_8jIAGiYL3vwPPi7TvSdddHyC9A" alt="Portrait of Rohan Deshmukh" class="w-11 h-11 rounded-full object-cover shrink-0" data-stitch-original-src="2de7ac75bf28482a===../../images/avatar_rohan.jpg">
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span class="font-title text-title-md text-light-on-surface truncate" data-design-text-token="title-md">Rohan Deshmukh</span>
+                <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">Yesterday</span>
+              </div>
+              <p class="font-body text-body-sm text-light-on-surface-variant truncate" data-design-text-token="body-sm">Sounds good, let&#39;s visit Saturday.</p>
+            </div>
+          </button>
+        </div>
+      </aside>
+
+      <!-- Active Chat Thread -->
+      <section class="lg:col-span-8 bg-light-surface-container-lowest border border-light-outline-variant rounded-lg flex flex-col justify-between overflow-hidden" aria-label="Active conversation">
+        <!-- Thread Header with Safety Controls -->
+        <div class="px-gutter-xl py-gutter-lg border-b border-light-outline-variant flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCw3QJTpzhaqNKCAg7FCvvgGr9wABRdYT7iufjv9G99K6hMmBKM-ttcVX9ZLCfwPySaBE6EhURppsruhy_sOI5BjY00RglcY-BdXrQuT2fJ-g_XAM_T8C6RJrVCKEHEu9Bks0lE5Y931ZOeCugdbT7Ukt4b1N2Ps5PCmEBp01SNbMZxOtHKhvet0akcUi_tsxph_9v67Mh9r1oKdlzszhtUl3KDbJb-SIVppOsn8rGKL7lNFAy8" alt="Portrait of Ananya Kulkarni" class="w-11 h-11 rounded-full object-cover" data-stitch-original-src="c5328bfe1d328e17===../../images/avatar_ananya.jpg">
+            <div>
+              <div class="flex items-center gap-gutter-sm">
+                <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Ananya Kulkarni</h2>
+                <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm whitespace-nowrap">
+                  <span class="material-symbols-outlined text-label-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
+                  <span data-design-text-token="label-sm">L3 Verified</span>
+                </span>
+              </div>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Roommate request accepted · Encrypted session</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm">
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-md whitespace-nowrap">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">block</span>
+              <span data-design-text-token="label-md">Block</span>
+            </button>
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-light-surface-container-lowest text-light-error border border-light-outline-variant font-label text-label-md whitespace-nowrap">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">flag</span>
+              <span data-design-text-token="label-md">Report</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Messages -->
+        <div class="p-gutter-xl flex-1 flex flex-col gap-gutter-lg bg-light-surface">
+          <div class="self-start max-w-md bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-1">
+            <p class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Hi Aarav! Thanks for accepting the roommate request. Are you looking around Kothrud or Karve Nagar?</p>
+            <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">10:38 AM</span>
+          </div>
+
+          <div class="self-end max-w-md bg-light-primary text-light-on-primary rounded-lg p-gutter-md flex flex-col gap-1">
+            <p class="font-body text-body-md" data-design-text-token="body-md">Hey Ananya! Mostly Kothrud near Paud Road. I shortlisted an approved 2BHK at ₹10,500/mo.</p>
+            <span class="font-label text-label-sm text-light-on-primary tabular-nums" data-design-text-token="label-sm">10:40 AM · Delivered</span>
+          </div>
+
+          <div class="self-start max-w-md bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-1">
+            <p class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Did you check the Paud Road 2BHK? The owner is verified too—we can send a joint enquiry.</p>
+            <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">10:42 AM</span>
+          </div>
+        </div>
+
+        <!-- Composer -->
+        <form class="p-gutter-lg bg-light-surface-container-lowest border-t border-light-outline-variant flex items-center gap-gutter-md">
+          <label for="chat-input" class="sr-only">Write a message</label>
+          <input id="chat-input" type="text" placeholder="Message Ananya Kulkarni..." class="flex-1 rounded-full border border-light-outline-variant bg-light-surface px-gutter-lg py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="inline-flex items-center gap-gutter-xs px-5 py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg whitespace-nowrap">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">send</span>
+            <span data-design-text-token="label-lg">Send</span>
+          </button>
+        </form>
+      </section>
+    </main>
+  </div>
+
+
+</body></html>

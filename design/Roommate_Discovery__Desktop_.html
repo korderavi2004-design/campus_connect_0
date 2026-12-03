@@ -1,0 +1,656 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Roommate Discovery — Campus Connect</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="ce2cd42f318e3391===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#1B5E3C',
+        'on-success': '#FFFFFF',
+        'success-container': '#E3F2E8',
+        'on-success-container': '#0F3D25',
+        'warning': '#8F5300',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFF0D6',
+        'on-warning-container': '#543000',
+        'light-primary': '#004528',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1B5E3C',
+        'light-on-primary-container': '#93D5AA',
+        'light-secondary': '#9B4500',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFDBCA',
+        'light-on-secondary-container': '#532200',
+        'light-tertiary': '#65282E',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#813E44',
+        'light-on-tertiary-container': '#FFB2B6',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8FAF5',
+        'light-on-background': '#191C19',
+        'light-surface': '#F8FAF5',
+        'light-surface-dim': '#D8DBD6',
+        'light-surface-bright': '#F8FAF5',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F4EF',
+        'light-surface-container': '#ECEFE9',
+        'light-surface-container-high': '#E6E9E4',
+        'light-surface-container-highest': '#E1E3DE',
+        'light-on-surface': '#191C19',
+        'light-surface-variant': '#DBE5DB',
+        'light-on-surface-variant': '#404942',
+        'light-outline': '#707971',
+        'light-outline-variant': '#BFC9C0',
+        'light-inverse-surface': '#2E312E',
+        'light-inverse-on-surface': '#EFF2EC',
+        'light-inverse-primary': '#92D5AA',
+        'dark-primary': '#92D5AA',
+        'dark-on-primary': '#00391F',
+        'dark-primary-container': '#1B5E3C',
+        'dark-on-primary-container': '#93D5AA',
+        'dark-secondary': '#FFB68E',
+        'dark-on-secondary': '#532200',
+        'dark-secondary-container': '#AB4C00',
+        'dark-on-secondary-container': '#FFE2D5',
+        'dark-tertiary': '#FFB2B7',
+        'dark-on-tertiary': '#561D24',
+        'dark-tertiary-container': '#813E44',
+        'dark-on-tertiary-container': '#FFB2B6',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111411',
+        'dark-on-background': '#E1E3DE',
+        'dark-surface': '#111411',
+        'dark-surface-dim': '#111411',
+        'dark-surface-bright': '#363A37',
+        'dark-surface-container-lowest': '#0B0F0C',
+        'dark-surface-container-low': '#191C19',
+        'dark-surface-container': '#1D201D',
+        'dark-surface-container-high': '#272B28',
+        'dark-surface-container-highest': '#323632',
+        'dark-on-surface': '#E1E3DE',
+        'dark-surface-variant': '#404942',
+        'dark-on-surface-variant': '#BFC9C0',
+        'dark-outline': '#8A938B',
+        'dark-outline-variant': '#404942',
+        'dark-inverse-surface': '#E1E3DE',
+        'dark-inverse-on-surface': '#2E312E',
+        'dark-inverse-primary': '#296A47',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"Public Sans"', 'sans-serif'],
+        'body': ['"Public Sans"', 'sans-serif'],
+        'label': ['"Public Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-lg': ['24px', { lineHeight: '28px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&amp;family=JetBrains+Mono:wght@600;700&amp;family=Public+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+    <!-- Top App Shell -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-page-margin h-16 flex items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-xl">
+          <a href="#" class="flex items-center gap-gutter-sm text-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-sm">
+            <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">school</span>
+            <span class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Campus Connect</span>
+          </a>
+
+          <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-gutter-sm">
+            <a href="#" aria-current="page" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container-low text-light-primary font-label text-label-lg whitespace-nowrap">
+              <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">group</span>
+              <span data-design-text-token="label-lg">Roommates</span>
+            </a>
+            <a href="#" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg whitespace-nowrap transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">apartment</span>
+              <span data-design-text-token="label-lg">Housing</span>
+            </a>
+            <a href="#" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg whitespace-nowrap transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chat_bubble</span>
+              <span data-design-text-token="label-lg">Messages</span>
+              <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm tabular-nums">
+                <span data-design-text-token="label-sm">2</span>
+              </span>
+            </a>
+            <a href="#" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg whitespace-nowrap transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">verified_user</span>
+              <span data-design-text-token="label-lg">Verification</span>
+            </a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-gutter-md shrink-0">
+          <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md whitespace-nowrap">
+            <span class="material-symbols-outlined text-label-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">fact_check</span>
+            <span data-design-text-token="label-md">L2 Approved</span>
+          </span>
+          <div class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center font-label text-label-lg shrink-0" aria-label="Signed in as Aarav Mehta">
+            <span data-design-text-token="label-lg">AM</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-page-margin py-section flex flex-col gap-gutter-xl">
+      <!-- Page Title & Filter Bar -->
+      <section class="flex flex-col gap-gutter-lg">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg text-light-on-surface text-balance">
+              Find roommates before you arrive
+            </h1>
+            <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant max-w-prose text-pretty">
+              Deterministic compatibility scores from your declared city, branch, budget, and lifestyle preferences. Level 2 admission access active.
+            </p>
+          </div>
+          <div class="flex items-center gap-gutter-md shrink-0">
+            <p id="match-count" class="font-label text-label-md text-light-on-surface-variant tabular-nums" data-design-text-token="label-md">
+              Showing 4 compatible students
+            </p>
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-md whitespace-nowrap hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">tune</span>
+              <span data-design-text-token="label-md">Edit preferences</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Horizontal Filter Chips -->
+        <div class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="Filter roommate matches">
+          <button data-component-id="chip-filter-selected" data-component-type="chip" data-component-variant="filter" data-filter="city" aria-pressed="true" type="button" class="filter-chip inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-secondary text-light-on-secondary border border-light-secondary font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">check</span>
+            <span data-design-text-token="label-md">Pune · Kothrud</span>
+          </button>
+
+          <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" data-filter="mca" aria-pressed="false" type="button" class="filter-chip inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant font-label text-label-md hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-md">MCA / CS</span>
+          </button>
+
+          <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" data-filter="budget" aria-pressed="false" type="button" class="filter-chip inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant font-label text-label-md hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-md">Budget: ₹8k–₹12k/mo</span>
+          </button>
+
+          <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" data-filter="early" aria-pressed="false" type="button" class="filter-chip inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant font-label text-label-md hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-md">Early sleeper</span>
+          </button>
+
+          <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" data-filter="veg" aria-pressed="false" type="button" class="filter-chip inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant font-label text-label-md hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-md">Vegetarian</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Split Master-Detail Grid -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+        <!-- Left Candidate List (7 columns) -->
+        <div id="candidate-list" class="lg:col-span-7 flex flex-col gap-gutter-lg">
+          <!-- Candidate 1: Selected -->
+          <div role="button" tabindex="0" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" data-candidate-id="ananya" data-tags="city mca budget early veg" class="candidate-card bg-light-surface-container-lowest border-2 border-light-primary rounded-lg p-gutter-xl flex flex-col gap-gutter-lg cursor-pointer transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <div class="flex items-start justify-between gap-gutter-lg">
+              <div class="flex items-center gap-gutter-lg">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCw3QJTpzhaqNKCAg7FCvvgGr9wABRdYT7iufjv9G99K6hMmBKM-ttcVX9ZLCfwPySaBE6EhURppsruhy_sOI5BjY00RglcY-BdXrQuT2fJ-g_XAM_T8C6RJrVCKEHEu9Bks0lE5Y931ZOeCugdbT7Ukt4b1N2Ps5PCmEBp01SNbMZxOtHKhvet0akcUi_tsxph_9v67Mh9r1oKdlzszhtUl3KDbJb-SIVppOsn8rGKL7lNFAy8" alt="Portrait of Ananya Kulkarni" class="w-14 h-14 rounded-full object-cover border border-light-outline-variant" data-stitch-original-src="c5328bfe1d328e17===../../images/avatar_ananya.jpg">
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center gap-gutter-sm">
+                    <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Ananya Kulkarni</h2>
+                    <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-md whitespace-nowrap">
+                      <span class="material-symbols-outlined text-label-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
+                      <span data-design-text-token="label-md">L3 Verified</span>
+                    </span>
+                  </div>
+                  <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">MCA · Year 1 · Kothrud, Pune · ₹9,000–₹12,000/mo</p>
+                </div>
+              </div>
+              <div class="flex flex-col items-end">
+                <span class="font-mono text-mono-lg text-light-primary tabular-nums" data-design-text-token="mono-lg">88</span>
+                <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">of 100</span>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-md">
+                <span class="material-symbols-outlined text-body-md text-light-secondary" aria-hidden="true">location_on</span>
+                <span data-design-text-token="label-md">Same city &amp; area</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-md">
+                <span class="material-symbols-outlined text-body-md text-light-secondary" aria-hidden="true">payments</span>
+                <span data-design-text-token="label-md">Budget overlap</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-md">
+                <span class="material-symbols-outlined text-body-md text-light-secondary" aria-hidden="true">wb_twilight</span>
+                <span data-design-text-token="label-md">Early sleeper</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- Candidate 2 -->
+          <div role="button" tabindex="0" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" data-candidate-id="rohan" data-tags="city mca budget early" class="candidate-card bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary rounded-lg p-gutter-xl flex flex-col gap-gutter-lg cursor-pointer transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <div class="flex items-start justify-between gap-gutter-lg">
+              <div class="flex items-center gap-gutter-lg">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCs7RgoZjo2AXC9N4K3Qvi_PXSH73EE8Xh4ZWPXRWdMwg1TyTp2nQqYrIdh3_KxFuaDxWKTBIXf-4vo8omxUIay-CYCYEnINsfas-G6l9PiDRwIRnSoJlPTq_aVoMs7t8tROSjHYXRayoUG6tqXpTU64MeKnfQyi6RRNOoep2MT0V7CNzDFOdvjMOR9gRrN4hId2Q24JPX5qu2V_kRpWE6_8jIAGiYL3vwPPi7TvSdddHyC9A" alt="Portrait of Rohan Deshmukh" class="w-14 h-14 rounded-full object-cover border border-light-outline-variant" data-stitch-original-src="2de7ac75bf28482a===../../images/avatar_rohan.jpg">
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center gap-gutter-sm">
+                    <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Rohan Deshmukh</h2>
+                    <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md whitespace-nowrap">
+                      <span class="material-symbols-outlined text-label-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">fact_check</span>
+                      <span data-design-text-token="label-md">L2 Approved</span>
+                    </span>
+                  </div>
+                  <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">B.Tech Computer Science · Year 2 · Karve Nagar · ₹8,000–₹10,500/mo</p>
+                </div>
+              </div>
+              <div class="flex flex-col items-end">
+                <span class="font-mono text-mono-lg text-light-on-surface tabular-nums" data-design-text-token="mono-lg">84</span>
+                <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">of 100</span>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-md">
+                <span class="material-symbols-outlined text-body-md text-light-secondary" aria-hidden="true">school</span>
+                <span data-design-text-token="label-md">Related branch</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-md">
+                <span class="material-symbols-outlined text-body-md text-light-secondary" aria-hidden="true">payments</span>
+                <span data-design-text-token="label-md">Budget overlap</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-md">
+                <span class="material-symbols-outlined text-body-md text-light-secondary" aria-hidden="true">menu_book</span>
+                <span data-design-text-token="label-md">Quiet study hours</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- Candidate 3 -->
+          <div role="button" tabindex="0" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" data-candidate-id="siddharth" data-tags="city budget veg" class="candidate-card bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary rounded-lg p-gutter-xl flex flex-col gap-gutter-lg cursor-pointer transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <div class="flex items-start justify-between gap-gutter-lg">
+              <div class="flex items-center gap-gutter-lg">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrChHw0yUQU94aDHLtxx9LbIxirCXRbbZ6DwAu9tIz4Wlj3RZGhjI11MD5y5LSG3BgBKHZsbhaMX3c_4yobHbeSgUtv_TjbtJqp3KgT5Qzq8o4YgerHEvAvvPfMs4h7GhFTRvBIRh75VXI3_yLDIpZHqYtpFaiwoaoCvWU2Dk3mySl6XpvZa9Djbsom_FurD_NtDHC2WemmdsL_Xj1N3-vge4zq6ub2yG9RwSuKssCLOl-xGY7qu3pI2dQ" alt="Portrait of Siddharth Nair" class="w-14 h-14 rounded-full object-cover border border-light-outline-variant" data-stitch-original-src="5e0495ef630d63ba===../../images/avatar_siddharth.jpg">
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center gap-gutter-sm">
+                    <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Siddharth Nair</h2>
+                    <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-md whitespace-nowrap">
+                      <span class="material-symbols-outlined text-label-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
+                      <span data-design-text-token="label-md">L3 Verified</span>
+                    </span>
+                  </div>
+                  <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">M.Sc Data Science · Year 1 · Shivajinagar · ₹10,000–₹13,500/mo</p>
+                </div>
+              </div>
+              <div class="flex flex-col items-end">
+                <span class="font-mono text-mono-lg text-light-on-surface tabular-nums" data-design-text-token="mono-lg">79</span>
+                <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">of 100</span>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-md">
+                <span class="material-symbols-outlined text-body-md text-light-secondary" aria-hidden="true">restaurant</span>
+                <span data-design-text-token="label-md">Vegetarian kitchen</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-md">
+                <span class="material-symbols-outlined text-body-md text-light-secondary" aria-hidden="true">cleaning_services</span>
+                <span data-design-text-token="label-md">Tidy shared spaces</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- Candidate 4 -->
+          <div role="button" tabindex="0" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" data-candidate-id="meera" data-tags="city mca early veg" class="candidate-card bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary rounded-lg p-gutter-xl flex flex-col gap-gutter-lg cursor-pointer transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <div class="flex items-start justify-between gap-gutter-lg">
+              <div class="flex items-center gap-gutter-lg">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrB9DndYObLxr7dp0F2eAs1HxVm7297l2LgoBWQqJ-e5zEVvghRJxNYYKtQK8MITCQG4WyiS9hdxhY07nu7mikkhh7e-vPS5WhO2hwpFam3x6uiZfiN52uGBpITOSDwy1cHqE9j0VuMGM0OcU8RAZTPD7Z1FKx6GfetiVdjdD3vyoCrHRYLz4_SM3Se7uZoilOJaZlOoqvsqM9jPPhRIPruizTZkb7HzNF6jB1cPztj16u5sDA" alt="Portrait of Meera Joshi" class="w-14 h-14 rounded-full object-cover border border-light-outline-variant" data-stitch-original-src="2b9123dd13d049b3===../../images/avatar_meera.jpg">
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center gap-gutter-sm">
+                    <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Meera Joshi</h2>
+                    <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md whitespace-nowrap">
+                      <span class="material-symbols-outlined text-label-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">fact_check</span>
+                      <span data-design-text-token="label-md">L2 Approved</span>
+                    </span>
+                  </div>
+                  <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">MCA · Year 1 · Kothrud, Pune · ₹7,500–₹10,000/mo</p>
+                </div>
+              </div>
+              <div class="flex flex-col items-end">
+                <span class="font-mono text-mono-lg text-light-on-surface tabular-nums" data-design-text-token="mono-lg">76</span>
+                <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">of 100</span>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-md">
+                <span class="material-symbols-outlined text-body-md text-light-secondary" aria-hidden="true">school</span>
+                <span data-design-text-token="label-md">Same MCA cohort</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-md">
+                <span class="material-symbols-outlined text-body-md text-light-secondary" aria-hidden="true">wb_twilight</span>
+                <span data-design-text-token="label-md">Early sleeper</span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Score Inspector Panel (5 columns, sticky) -->
+        <aside class="lg:col-span-5 lg:sticky lg:top-24 bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-xl flex flex-col gap-gutter-xl" aria-label="Compatibility score inspector">
+          <div class="flex items-start justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md">
+              <img id="inspector-avatar" src="https://lh3.googleusercontent.com/aida/ALJJyrCw3QJTpzhaqNKCAg7FCvvgGr9wABRdYT7iufjv9G99K6hMmBKM-ttcVX9ZLCfwPySaBE6EhURppsruhy_sOI5BjY00RglcY-BdXrQuT2fJ-g_XAM_T8C6RJrVCKEHEu9Bks0lE5Y931ZOeCugdbT7Ukt4b1N2Ps5PCmEBp01SNbMZxOtHKhvet0akcUi_tsxph_9v67Mh9r1oKdlzszhtUl3KDbJb-SIVppOsn8rGKL7lNFAy8" alt="Portrait of Ananya Kulkarni" class="w-16 h-16 rounded-full object-cover border border-light-outline-variant" data-stitch-original-src="c5328bfe1d328e17===../../images/avatar_ananya.jpg">
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 id="inspector-name" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Ananya Kulkarni</h2>
+                <p id="inspector-meta" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">MCA · Year 1 · MIT-WPU Pune</p>
+              </div>
+            </div>
+            <div class="px-3.5 py-2 rounded-md bg-light-surface-container-low flex flex-col items-center">
+              <span id="inspector-score" class="font-mono text-mono-lg text-light-primary tabular-nums" data-design-text-token="mono-lg">88</span>
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Match score</span>
+            </div>
+          </div>
+
+          <p id="inspector-bio" class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+            Incoming MCA student relocating from Nagpur. Looking for a quiet, well-lit 2BHK near Kothrud or Paud Road with a vegetarian kitchen and respectful study hours.
+          </p>
+
+          <!-- Deterministic Score Breakdown -->
+          <div class="flex flex-col gap-gutter-md pt-gutter-md border-t border-light-outline-variant">
+            <div class="flex items-center justify-between">
+              <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Score breakdown</h3>
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Normalized weights</span>
+            </div>
+
+            <div id="inspector-bars" class="flex flex-col gap-gutter-md">
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center justify-between font-body text-body-sm">
+                  <span class="text-light-on-surface" data-design-text-token="body-sm">City &amp; preferred area</span>
+                  <span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">24 / 25</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-light-surface-container-low overflow-hidden">
+                  <div class="h-full rounded-full bg-light-secondary w-11/12"></div>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center justify-between font-body text-body-sm">
+                  <span class="text-light-on-surface" data-design-text-token="body-sm">Budget compatibility (₹9k–₹12k)</span>
+                  <span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">22 / 25</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-light-surface-container-low overflow-hidden">
+                  <div class="h-full rounded-full bg-light-secondary w-10/12"></div>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center justify-between font-body text-body-sm">
+                  <span class="text-light-on-surface" data-design-text-token="body-sm">Branch &amp; cohort</span>
+                  <span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">20 / 20</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-light-surface-container-low overflow-hidden">
+                  <div class="h-full rounded-full bg-light-secondary w-full"></div>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center justify-between font-body text-body-sm">
+                  <span class="text-light-on-surface" data-design-text-token="body-sm">Lifestyle &amp; food habits</span>
+                  <span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">16 / 20</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-light-surface-container-low overflow-hidden">
+                  <div class="h-full rounded-full bg-light-secondary w-4/5"></div>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center justify-between font-body text-body-sm">
+                  <span class="text-light-on-surface" data-design-text-token="body-sm">Sleep &amp; cleanliness</span>
+                  <span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">6 / 10</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-light-surface-container-low overflow-hidden">
+                  <div class="h-full rounded-full bg-light-secondary w-3/5"></div>
+                </div>
+              </div>
+            </div>
+
+            <p class="font-body text-body-sm text-light-on-surface-variant bg-light-surface-container-low rounded-md p-gutter-md text-pretty" data-design-text-token="body-sm">
+              Scores reflect declared preferences only and do not guarantee safety. Missing fields are excluded rather than penalized.
+            </p>
+          </div>
+
+          <!-- Actions -->
+          <div class="flex items-center justify-between gap-gutter-md pt-gutter-md border-t border-light-outline-variant">
+            <button id="request-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="flex-1 inline-flex items-center justify-center gap-gutter-sm px-5 py-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg whitespace-nowrap hover:bg-light-primary-container transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">person_add</span>
+              <span id="request-btn-label" data-design-text-token="label-lg">Send roommate request</span>
+            </button>
+
+            <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Report or block user" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container-low hover:text-light-error transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">flag</span>
+            </button>
+          </div>
+        </aside>
+      </section>
+    </main>
+  </div>
+
+  <script data-stitch-original-script="c5328bfe1d328e17===../../images/avatar_ananya.jpg|||2de7ac75bf28482a===../../images/avatar_rohan.jpg|||5e0495ef630d63ba===../../images/avatar_siddharth.jpg|||2b9123dd13d049b3===../../images/avatar_meera.jpg">
+    (function () {
+      const profiles = {
+        ananya: {
+          name: 'Ananya Kulkarni',
+          meta: 'MCA · Year 1 · MIT-WPU Pune',
+          score: '88',
+          avatar: 'https://lh3.googleusercontent.com/aida/ALJJyrCw3QJTpzhaqNKCAg7FCvvgGr9wABRdYT7iufjv9G99K6hMmBKM-ttcVX9ZLCfwPySaBE6EhURppsruhy_sOI5BjY00RglcY-BdXrQuT2fJ-g_XAM_T8C6RJrVCKEHEu9Bks0lE5Y931ZOeCugdbT7Ukt4b1N2Ps5PCmEBp01SNbMZxOtHKhvet0akcUi_tsxph_9v67Mh9r1oKdlzszhtUl3KDbJb-SIVppOsn8rGKL7lNFAy8',
+          bio: 'Incoming MCA student relocating from Nagpur. Looking for a quiet, well-lit 2BHK near Kothrud or Paud Road with a vegetarian kitchen and respectful study hours.',
+          bars: [
+            ['City & preferred area', '24 / 25', 'w-11/12'],
+            ['Budget compatibility (₹9k–₹12k)', '22 / 25', 'w-10/12'],
+            ['Branch & cohort', '20 / 20', 'w-full'],
+            ['Lifestyle & food habits', '16 / 20', 'w-4/5'],
+            ['Sleep & cleanliness', '6 / 10', 'w-3/5']
+          ]
+        },
+        rohan: {
+          name: 'Rohan Deshmukh',
+          meta: 'B.Tech Computer Science · Year 2 · Karve Nagar',
+          score: '84',
+          avatar: 'https://lh3.googleusercontent.com/aida/ALJJyrCs7RgoZjo2AXC9N4K3Qvi_PXSH73EE8Xh4ZWPXRWdMwg1TyTp2nQqYrIdh3_KxFuaDxWKTBIXf-4vo8omxUIay-CYCYEnINsfas-G6l9PiDRwIRnSoJlPTq_aVoMs7t8tROSjHYXRayoUG6tqXpTU64MeKnfQyi6RRNOoep2MT0V7CNzDFOdvjMOR9gRrN4hId2Q24JPX5qu2V_kRpWE6_8jIAGiYL3vwPPi7TvSdddHyC9A',
+          bio: 'Second-year CS student moving closer to campus. Early riser who enjoys weekend cycling, keeps shared rooms tidy, and prefers quiet weeknights.',
+          bars: [
+            ['City & preferred area', '23 / 25', 'w-11/12'],
+            ['Budget compatibility (₹8k–₹10.5k)', '24 / 25', 'w-11/12'],
+            ['Branch & cohort', '15 / 20', 'w-3/4'],
+            ['Lifestyle & food habits', '14 / 20', 'w-3/4'],
+            ['Sleep & cleanliness', '8 / 10', 'w-4/5']
+          ]
+        },
+        siddharth: {
+          name: 'Siddharth Nair',
+          meta: 'M.Sc Data Science · Year 1 · Shivajinagar',
+          score: '79',
+          avatar: 'https://lh3.googleusercontent.com/aida/ALJJyrChHw0yUQU94aDHLtxx9LbIxirCXRbbZ6DwAu9tIz4Wlj3RZGhjI11MD5y5LSG3BgBKHZsbhaMX3c_4yobHbeSgUtv_TjbtJqp3KgT5Qzq8o4YgerHEvAvvPfMs4h7GhFTRvBIRh75VXI3_yLDIpZHqYtpFaiwoaoCvWU2Dk3mySl6XpvZa9Djbsom_FurD_NtDHC2WemmdsL_Xj1N3-vge4zq6ub2yG9RwSuKssCLOl-xGY7qu3pI2dQ',
+          bio: 'Data Science postgrad from Kochi. Cooks vegetarian meals, flexible on flatmates’ study schedules, and looking for a 2BHK or 3BHK with metro access.',
+          bars: [
+            ['City & preferred area', '20 / 25', 'w-4/5'],
+            ['Budget compatibility (₹10k–₹13.5k)', '19 / 25', 'w-3/4'],
+            ['Branch & cohort', '16 / 20', 'w-4/5'],
+            ['Lifestyle & food habits', '17 / 20', 'w-5/6'],
+            ['Sleep & cleanliness', '7 / 10', 'w-2/3']
+          ]
+        },
+        meera: {
+          name: 'Meera Joshi',
+          meta: 'MCA · Year 1 · Kothrud, Pune',
+          score: '76',
+          avatar: 'https://lh3.googleusercontent.com/aida/ALJJyrB9DndYObLxr7dp0F2eAs1HxVm7297l2LgoBWQqJ-e5zEVvghRJxNYYKtQK8MITCQG4WyiS9hdxhY07nu7mikkhh7e-vPS5WhO2hwpFam3x6uiZfiN52uGBpITOSDwy1cHqE9j0VuMGM0OcU8RAZTPD7Z1FKx6GfetiVdjdD3vyoCrHRYLz4_SM3Se7uZoilOJaZlOoqvsqM9jPPhRIPruizTZkb7HzNF6jB1cPztj16u5sDA',
+          bio: 'Joining MCA this fall. Prefers a calm shared apartment within walking distance of bus stops, early bedtime around 10:30 PM, and shared grocery splits.',
+          bars: [
+            ['City & preferred area', '24 / 25', 'w-11/12'],
+            ['Budget compatibility (₹7.5k–₹10k)', '18 / 25', 'w-3/4'],
+            ['Branch & cohort', '20 / 20', 'w-full'],
+            ['Lifestyle & food habits', '8 / 20', 'w-2/5'],
+            ['Sleep & cleanliness', '6 / 10', 'w-3/5']
+          ]
+        }
+      };
+
+      const sentRequests = new Set();
+      let activeId = 'ananya';
+
+      const cards = document.querySelectorAll('.candidate-card');
+      const chips = document.querySelectorAll('.filter-chip');
+      const matchCount = document.getElementById('match-count');
+      const reqBtn = document.getElementById('request-btn');
+      const reqLabel = document.getElementById('request-btn-label');
+
+      function renderInspector(id) {
+        activeId = id;
+        const p = profiles[id];
+        document.getElementById('inspector-name').textContent = p.name;
+        document.getElementById('inspector-meta').textContent = p.meta;
+        document.getElementById('inspector-score').textContent = p.score;
+        document.getElementById('inspector-avatar').src = p.avatar;
+        document.getElementById('inspector-avatar').alt = 'Portrait of ' + p.name;
+        document.getElementById('inspector-bio').textContent = p.bio;
+
+        const barsHtml = p.bars.map(([label, val, widthClass]) => `
+          <div class="flex flex-col gap-1">
+            <div class="flex items-center justify-between font-body text-body-sm">
+              <span class="text-light-on-surface" data-design-text-token="body-sm">${label}</span>
+              <span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">${val}</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-light-surface-container-low overflow-hidden">
+              <div class="h-full rounded-full bg-light-secondary ${widthClass}"></div>
+            </div>
+          </div>
+        `).join('');
+        document.getElementById('inspector-bars').innerHTML = barsHtml;
+
+        if (sentRequests.has(id)) {
+          reqBtn.disabled = true;
+          reqBtn.className = 'flex-1 inline-flex items-center justify-center gap-gutter-sm px-5 py-3 rounded-full bg-light-surface-container-high text-light-outline font-label text-label-lg cursor-not-allowed';
+          reqLabel.textContent = 'Request sent';
+        } else {
+          reqBtn.disabled = false;
+          reqBtn.className = 'flex-1 inline-flex items-center justify-center gap-gutter-sm px-5 py-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2';
+          reqLabel.textContent = 'Send roommate request';
+        }
+
+        cards.forEach((c) => {
+          if (c.dataset.candidateId === id) {
+            c.classList.remove('border', 'border-light-outline-variant');
+            c.classList.add('border-2', 'border-light-primary');
+          } else {
+            c.classList.remove('border-2', 'border-light-primary');
+            c.classList.add('border', 'border-light-outline-variant');
+          }
+        });
+      }
+
+      cards.forEach((card) => {
+        card.addEventListener('click', () => renderInspector(card.dataset.candidateId));
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            renderInspector(card.dataset.candidateId);
+          }
+        });
+      });
+
+      reqBtn.addEventListener('click', () => {
+        sentRequests.add(activeId);
+        renderInspector(activeId);
+      });
+
+      chips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          const pressed = chip.getAttribute('aria-pressed') === 'true';
+          chip.setAttribute('aria-pressed', String(!pressed));
+          if (!pressed) {
+            chip.className = 'filter-chip inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-secondary text-light-on-secondary border border-light-secondary font-label text-label-md transition-colors duration-state-change ease-state-change';
+          } else {
+            chip.className = 'filter-chip inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant font-label text-label-md hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change';
+          }
+
+          const activeFilters = Array.from(chips)
+            .filter((c) => c.getAttribute('aria-pressed') === 'true')
+            .map((c) => c.dataset.filter);
+
+          let visible = 0;
+          cards.forEach((c) => {
+            const tags = (c.dataset.tags || '').split(' ');
+            const matches = activeFilters.every((f) => tags.includes(f));
+            c.classList.toggle('hidden', !matches);
+            if (matches) visible++;
+          });
+          matchCount.textContent = 'Showing ' + visible + ' compatible student' + (visible === 1 ? '' : 's');
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

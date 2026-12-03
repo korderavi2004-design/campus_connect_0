@@ -1,0 +1,6 @@
+{
+  "name": "Campus Connect",
+  "description": "Verified student roommate discovery, admin-approved housing search, 1-to-1 encrypted chat, trust-tier verification, owner property management, and moderation console.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
