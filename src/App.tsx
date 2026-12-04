@@ -5,7 +5,7 @@ import {
   RejectReasonModal,
   ReportModal,
 } from './components/Modals';
-import { ApiError, apiRequest, getAccessToken, setAccessToken } from './lib/api';
+import { ApiError, apiRequest, getAccessToken, getWsBaseUrl, setAccessToken } from './lib/api';
 import type {
   AdminDocQueueItem,
   AuditEvent,
@@ -289,8 +289,7 @@ export default function App() {
       return;
     }
 
-    const proto = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
-    const wsUrl = `${proto}//${window.location.host}/ws?token=${encodeURIComponent(token)}`;
+    const wsUrl = `${getWsBaseUrl()}/ws?token=${encodeURIComponent(token)}`;
     const sock = new WebSocket(wsUrl);
     wsRef.current = sock;
 

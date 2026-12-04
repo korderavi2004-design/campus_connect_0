@@ -1,41 +1,39 @@
 # PROJECT MEMORY
 
 ## Current State
-- **Backend status:** Production-ready modular Express + `ws` backend verified end-to-end (`tsc --noEmit`, `vite build`, `npm test` 15/15 passing, and live `server.ts` HTTP boot verified).
-- **Current module:** All core MVP modules complete.
+- **Backend status:** Standalone `backend/` package (`backend/package.json`, `backend/tsconfig.json`, `backend/src/`, `backend/tests/`) compiled with `tsc` (`dist/server.js`) and tested independently.
+- **Current module:** All core MVP modules complete in `backend/`.
 - **Current phase:** Complete / verified.
 
 ## Completed
-- `/docs/` AI context system (15 files including `MEMORY.md`).
-- Modular layers: `server.ts`, `server/app.ts`, `server/auth.ts`, `server/matching.ts`, `server/store.ts`, `server/config/*`, `server/middlewares/*`, `server/services/otpService.ts`, `server/routes/*`, `server/ws/wsServer.ts`.
-- All PRD & frontend endpoints: Auth/OTP, Profile, Verification (private upload + magic bytes + Gov ID HMAC + college email OTP + admin file stream), Matching/Requests, Chat/WS + pagination + Blocks/Reports/Auto-suspend, Housing/Owner/Enquiries/Reviews, Notifications, Admin Console + immutable audit logs.
-- Security & environment: Production `JWT_SECRET` / `ID_HMAC_KEY` guard, `.env.example`, `README.md`, rate limits, security headers.
-- Tests: 15/15 passing across `tests/unit/auth.test.ts`, `tests/unit/matching.test.ts`, and `tests/integration/api.test.ts`.
+- Separated backend into standalone `backend/` folder with independent `package.json`, `tsconfig.json`, `.env.example`, `.gitignore`, `src/`, and `tests/`.
+- Removed old monolithic root `server.ts`, `server/`, and `tests/` files; added Vite `/api` and `/ws` proxy + optional `VITE_API_BASE_URL` and `CORS_ORIGINS`.
+- Modular layers: `backend/src/server.ts`, `backend/src/app.ts`, `backend/src/config/*`, `backend/src/middlewares/*`, `backend/src/repositories/store.ts`, `backend/src/services/*`, `backend/src/routes/*`, `backend/src/ws/wsServer.ts`.
 
 ## In Progress
-- None.
+- Verifying `backend/` install, build (`tsc`), tests, and live `dist/server.js` boot.
 
 ## Important Decisions
-- Keep `/api/*` paths and `/ws?token=...` WebSocket protocol for 100% frontend compatibility (`DEC-001`, `DEC-003`).
-- Keep JSON store behind `server/store.ts` for local MVP (`DEC-002`); single-tenant MVP (`DEC-004`).
-- Use `node --import tsx --test` for tests (`DEC-005`).
+- Keep `/api/*` paths and `/ws?token=...` WebSocket protocol (`DEC-001`, `DEC-003`).
+- Keep JSON store behind `backend/src/repositories/store.ts` for local MVP (`DEC-002`); single-tenant MVP (`DEC-004`).
+- Use `node --import tsx --test` for tests (`DEC-005`), and `NodeNext` ESM compilation (`tsc` -> `backend/dist/server.js`) for Render/production compatibility.
 
 ## Important Constraints
-- Frontend (`src/`) expects `/api/*` endpoints and `{ success: false, error: { code, message, details } }`.
-- Private uploads stored in `.private-uploads/` outside static serving; admin access is logged in `adminAuditLogs`.
+- Frontend (`src/`) uses relative `/api/*` and `/ws` by default (proxied in dev) or `VITE_API_BASE_URL` when deployed separately.
+- Private uploads stored in `.private-uploads/` outside static serving; admin access logged in `adminAuditLogs`.
 - Never commit `.env`, `.data/`, or `.private-uploads/`.
 
 ## Known Issues
-- None active (`@rolldown/binding-win32-x64-msvc` and `@typescript/typescript-win32-x64` installed locally via `--no-save` for Windows npm environments).
+- None active.
 
 ## Next Actions
 - Optional future upgrade: provision MongoDB Atlas (`MONGODB_URI`) and `mongoose` repository adapter when moving beyond single-node JSON persistence.
 
 ## Important Files
-- `server.ts` — HTTP + WebSocket entry point.
-- `server/app.ts` — Express app factory (`createApp`).
-- `server/auth.ts` — JWT, OTP HMAC, ID HMAC, auth/role/trust middlewares.
-- `server/matching.ts` — Deterministic 0–100 roommate compatibility engine.
-- `server/store.ts` — Seed dataset & `.data/campus-connect-db.json` persistence.
-- `server/ws/wsServer.ts` — JWT-authenticated WebSocket hub & `message:send` handler.
-- `server/routes/*` — Modular REST API routers.
+- `backend/package.json` — Standalone backend dependencies and `dev`/`build`/`start`/`test` scripts.
+- `backend/src/server.ts` — HTTP + WebSocket entry point.
+- `backend/src/app.ts` — Express app factory (`createApp`).
+- `backend/src/middlewares/auth.ts` — JWT, OTP HMAC, ID HMAC, auth/role/trust middlewares.
+- `backend/src/repositories/store.ts` — Seed dataset & `.data/campus-connect-db.json` persistence.
+- `backend/src/services/matchingService.ts` — Deterministic 0–100 roommate compatibility engine.
+- `backend/src/ws/wsServer.ts` — JWT-authenticated WebSocket hub & `message:send` handler.

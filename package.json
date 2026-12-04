@@ -4,13 +4,15 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "tsx server.ts",
-    "start": "tsx server.ts",
+    "dev": "vite",
+    "dev:backend": "npm --prefix backend run dev",
+    "start": "npm --prefix backend start",
     "build": "vite build",
+    "build:backend": "npm --prefix backend run build",
     "preview": "vite preview",
-    "clean": "rm -rf dist server.js",
+    "clean": "rm -rf dist backend/dist",
     "lint": "tsc --noEmit",
-    "test": "node --import tsx --test tests/unit/auth.test.ts tests/unit/matching.test.ts tests/integration/api.test.ts"
+    "test": "npm --prefix backend test"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",

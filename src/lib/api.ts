@@ -19,6 +19,16 @@ export class ApiError extends Error {
   }
 }
 
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/+$/, '');
+
+export function getWsBaseUrl(): string {
+  if (API_BASE_URL) {
+    return API_BASE_URL.replace(/^http/i, 'ws');
+  }
+  const proto = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+  return `${proto}//${window.location.host}`;
+}
+
 export async function apiRequest<T>(
   path: string,
   options: RequestInit = {}
@@ -31,7 +41,8 @@ export async function apiRequest<T>(
     headers.set('Content-Type', 'application/json');
   }
 
-  const res = await fetch(path, {
+  const url = path.startsWith('http') ? path : `${API_BASE_URL}${path}`;
+  const res = await fetch(url, {
     ...options,
     headers,
   });
