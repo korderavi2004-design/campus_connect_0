@@ -42,7 +42,12 @@ export async function createApp(options: CreateAppOptions = {}) {
   const authenticate = createAuthMiddleware((id) => findUserById(db, id));
 
   app.get('/api/health', (_req, res) => {
-    res.json({ success: true, status: 'ok', timestamp: new Date().toISOString() });
+    res.json({
+      success: true,
+      status: 'ok',
+      database: env.mongodbUri ? 'mongodb' : 'json',
+      timestamp: new Date().toISOString(),
+    });
   });
 
   app.use('/api/auth', createAuthRouter(ctx, authenticate));

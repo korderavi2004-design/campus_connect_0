@@ -2,6 +2,8 @@ export const env = {
   port: Number(process.env.PORT) || 3000,
   nodeEnv: process.env.NODE_ENV || 'development',
   isProd: process.env.NODE_ENV === 'production',
+  enableDemoOtp: process.env.ENABLE_DEMO_OTP !== 'false',
+  mongodbUri: (process.env.MONGODB_URI || '').trim(),
   corsOrigins: (process.env.CORS_ORIGINS || '')
     .split(',')
     .map((s) => s.trim())

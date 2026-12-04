@@ -41,3 +41,10 @@
 - **Alternatives considered:** Throwing a fatal startup error when env vars are missing.
 - **Impact:** Unblocks preview deployments; restarts rotate ephemeral keys until `JWT_SECRET` and `ID_HMAC_KEY` are configured in environment variables.
 - **Date:** 2026-12-04
+
+## DEC-007
+- **Decision:** Return `devMockOtp` in OTP request responses when `ENABLE_DEMO_OTP !== 'false'` (defaulting to enabled until an SMS/email provider is integrated).
+- **Why:** No external SMS or email OTP provider is wired in the MVP; returning `devMockOtp` allows both `SignInView` and `VerificationCenterView` to display the 6-digit OTP on screen in preview/Render deployments.
+- **Alternatives considered:** Suppressing `devMockOtp` whenever `NODE_ENV=production`.
+- **Impact:** Unblocks end-to-end OTP testing on Render/Vercel; set `ENABLE_DEMO_OTP=false` once a real SMS/email provider is connected.
+- **Date:** 2026-12-04

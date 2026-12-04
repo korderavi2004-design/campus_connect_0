@@ -3,11 +3,11 @@ import http from 'node:http';
 import { createApp } from './app.js';
 import { env } from './config/env.js';
 import { logEvent } from './config/logger.js';
-import { loadDatabase, saveDatabase } from './repositories/store.js';
+import { initDatabase, saveDatabase } from './repositories/store.js';
 import { attachWebSocketServer } from './ws/wsServer.js';
 
 async function startServer() {
-  const db = loadDatabase();
+  const db = await initDatabase();
   const server = http.createServer();
   const wsHub = attachWebSocketServer(server, db);
 

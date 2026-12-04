@@ -1,8 +1,8 @@
 # PROJECT MEMORY
 
 ## Current State
-- **Backend status:** Standalone `backend/` package (`backend/package.json`, `backend/tsconfig.json`, `backend/src/`, `backend/tests/`) compiled with `tsc` (`dist/server.js`) and tested independently.
-- **Current module:** All core MVP modules complete in `backend/`.
+- **Backend status:** Standalone `backend/` package (`backend/package.json`, `backend/tsconfig.json`, `backend/src/`, `backend/tests/`) with `mongoose` MongoDB Atlas persistence (auto-seeds on empty DB; falls back to JSON store when `MONGODB_URI` is unset).
+- **Current module:** All core MVP modules + MongoDB Atlas adapter complete in `backend/`.
 - **Current phase:** Complete / verified.
 
 ## Completed

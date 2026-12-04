@@ -1,5 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { connectAndLoadMongoDatabase, queueMongoSync } from '../config/database.js';
+import { env } from '../config/env.js';
 import type { DatabaseSchema, UserRecord } from '../types/index.js';
 
 const AVATAR_ANANYA =
@@ -674,6 +676,14 @@ function ensureStorageDirs() {
   }
 }
 
+export async function initDatabase(): Promise<DatabaseSchema> {
+  ensureStorageDirs();
+  if (env.mongodbUri) {
+    return connectAndLoadMongoDatabase(env.mongodbUri, createSeedDatabase);
+  }
+  return loadDatabase();
+}
+
 export function loadDatabase(): DatabaseSchema {
   ensureStorageDirs();
   if (!fs.existsSync(DB_PATH)) {
@@ -692,6 +702,10 @@ export function loadDatabase(): DatabaseSchema {
 }
 
 export function saveDatabase(db: DatabaseSchema): void {
+  if (env.mongodbUri) {
+    queueMongoSync(db);
+    return;
+  }
   ensureStorageDirs();
   const tmpPath = `${DB_PATH}.tmp`;
   fs.writeFileSync(tmpPath, JSON.stringify(db, null, 2), 'utf8');

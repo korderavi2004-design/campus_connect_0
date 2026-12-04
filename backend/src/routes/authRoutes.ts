@@ -36,7 +36,7 @@ export function createAuthRouter(ctx: AppContext, authenticate: RequestHandler):
           mobileMasked: maskMobile(mobile),
           expiresInSeconds: 300,
           resendCooldownSeconds: 30,
-          devMockOtp: env.isProd ? undefined : otpCode,
+          devMockOtp: env.enableDemoOtp ? otpCode : undefined,
         });
       } catch (err) {
         next(err);

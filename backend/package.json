@@ -13,6 +13,7 @@
   "dependencies": {
     "dotenv": "^17.2.3",
     "express": "^4.21.2",
+    "mongoose": "^9.13.2",
     "multer": "^2.5.0",
     "ws": "^8.23.1"
   },

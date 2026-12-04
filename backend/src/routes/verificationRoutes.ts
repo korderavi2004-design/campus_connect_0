@@ -177,7 +177,7 @@ export function createVerificationRouter(ctx: AppContext, authenticate: RequestH
           email,
           expiresInSeconds: 300,
           resendCooldownSeconds: 30,
-          devMockOtp: env.isProd ? undefined : otpCode,
+          devMockOtp: env.enableDemoOtp ? otpCode : undefined,
         });
       } catch (err) {
         next(err);
