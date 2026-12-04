@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "https://campus-connect-0-4.onrender.com/api/$1"
+    }
+  ]
+}
