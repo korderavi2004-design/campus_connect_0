@@ -22,7 +22,7 @@ export const DATA_DIR = path.resolve(process.cwd(), '.data');
 export const DB_PATH = path.resolve(DATA_DIR, 'campus-connect-db.json');
 export const PRIVATE_UPLOAD_DIR = path.resolve(process.cwd(), '.private-uploads');
 
-function createSeedDatabase(): DatabaseSchema {
+export function createSeedDatabase(): DatabaseSchema {
   const now = Date.now();
   return {
     users: [

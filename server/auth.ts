@@ -2,15 +2,19 @@ import crypto from 'node:crypto';
 import type { Request, Response, NextFunction } from 'express';
 import type { TrustLevel, UserRecord, UserRole } from './types.ts';
 
-const JWT_SECRET =
-  process.env.JWT_SECRET && process.env.JWT_SECRET.trim().length >= 16
-    ? process.env.JWT_SECRET.trim()
-    : crypto.randomBytes(32).toString('hex');
+function resolveSecret(envName: string): string {
+  const raw = process.env[envName]?.trim();
+  if (raw && raw.length >= 16) {
+    return raw;
+  }
+  if (process.env.NODE_ENV === 'production') {
+    throw new Error(`${envName} must be set to at least 16 characters in production.`);
+  }
+  return crypto.randomBytes(32).toString('hex');
+}
 
-const ID_HMAC_KEY =
-  process.env.ID_HMAC_KEY && process.env.ID_HMAC_KEY.trim().length >= 16
-    ? process.env.ID_HMAC_KEY.trim()
-    : crypto.randomBytes(32).toString('hex');
+const JWT_SECRET = resolveSecret('JWT_SECRET');
+const ID_HMAC_KEY = resolveSecret('ID_HMAC_KEY');
 
 const TRUST_RANK: Record<TrustLevel, number> = {
   L1: 1,
