@@ -1,5 +1,6 @@
 import crypto from 'node:crypto';
 import type { Request, Response, NextFunction } from 'express';
+import { logEvent } from '../config/logger.js';
 import type { TrustLevel, UserRecord, UserRole } from '../types/index.js';
 
 function resolveSecret(envName: string): string {
@@ -8,7 +9,10 @@ function resolveSecret(envName: string): string {
     return raw;
   }
   if (process.env.NODE_ENV === 'production') {
-    throw new Error(`${envName} must be set to at least 16 characters in production.`);
+    logEvent(
+      'warn',
+      `${envName} is not set (>=16 chars); using ephemeral runtime key. Set ${envName} in environment variables so sessions persist across restarts.`
+    );
   }
   return crypto.randomBytes(32).toString('hex');
 }

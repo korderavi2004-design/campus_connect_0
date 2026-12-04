@@ -34,3 +34,10 @@
 - **Alternatives considered:** Installing Jest or Vitest + Supertest.
 - **Impact:** No dependency bloat; tests run directly with `node --import tsx --test`.
 - **Date:** 2026-12-04
+
+## DEC-006
+- **Decision:** Log a startup warning and fall back to an ephemeral 256-bit random key when `JWT_SECRET` or `ID_HMAC_KEY` is unset in `NODE_ENV=production`, rather than crashing startup.
+- **Why:** Allows zero-config cloud preview deployments (e.g., Render) to boot immediately without hardcoding secrets, while still encouraging explicit env vars for persistent sessions across restarts.
+- **Alternatives considered:** Throwing a fatal startup error when env vars are missing.
+- **Impact:** Unblocks preview deployments; restarts rotate ephemeral keys until `JWT_SECRET` and `ID_HMAC_KEY` are configured in environment variables.
+- **Date:** 2026-12-04
